@@ -1,0 +1,322 @@
+{
+ "name": "h1",
+ "joint_order": [
+  "left_hip_yaw",
+  "right_hip_yaw",
+  "torso",
+  "left_hip_roll",
+  "right_hip_roll",
+  "left_shoulder_pitch",
+  "right_shoulder_pitch",
+  "left_hip_pitch",
+  "right_hip_pitch",
+  "left_shoulder_roll",
+  "right_shoulder_roll",
+  "left_knee",
+  "right_knee",
+  "left_shoulder_yaw",
+  "right_shoulder_yaw",
+  "left_ankle",
+  "right_ankle",
+  "left_elbow",
+  "right_elbow"
+ ],
+ "default_pos": {
+  "left_hip_yaw": 0.0,
+  "left_hip_roll": 0.0,
+  "left_hip_pitch": -0.28,
+  "left_knee": 0.79,
+  "left_ankle": -0.52,
+  "right_hip_yaw": 0.0,
+  "right_hip_roll": 0.0,
+  "right_hip_pitch": -0.28,
+  "right_knee": 0.79,
+  "right_ankle": -0.52,
+  "torso": 0.0,
+  "left_shoulder_pitch": 0.28,
+  "left_shoulder_roll": 0.0,
+  "left_shoulder_yaw": 0.0,
+  "left_elbow": 0.52,
+  "right_shoulder_pitch": 0.28,
+  "right_shoulder_roll": 0.0,
+  "right_shoulder_yaw": 0.0,
+  "right_elbow": 0.52
+ },
+ "gains": {
+  "left_hip_yaw": [
+   150.0,
+   5.0
+  ],
+  "right_hip_yaw": [
+   150.0,
+   5.0
+  ],
+  "torso": [
+   200.0,
+   5.0
+  ],
+  "left_hip_roll": [
+   150.0,
+   5.0
+  ],
+  "right_hip_roll": [
+   150.0,
+   5.0
+  ],
+  "left_shoulder_pitch": [
+   40.0,
+   10.0
+  ],
+  "right_shoulder_pitch": [
+   40.0,
+   10.0
+  ],
+  "left_hip_pitch": [
+   200.0,
+   5.0
+  ],
+  "right_hip_pitch": [
+   200.0,
+   5.0
+  ],
+  "left_shoulder_roll": [
+   40.0,
+   10.0
+  ],
+  "right_shoulder_roll": [
+   40.0,
+   10.0
+  ],
+  "left_knee": [
+   200.0,
+   5.0
+  ],
+  "right_knee": [
+   200.0,
+   5.0
+  ],
+  "left_shoulder_yaw": [
+   40.0,
+   10.0
+  ],
+  "right_shoulder_yaw": [
+   40.0,
+   10.0
+  ],
+  "left_ankle": [
+   20.0,
+   4.0
+  ],
+  "right_ankle": [
+   20.0,
+   4.0
+  ],
+  "left_elbow": [
+   40.0,
+   10.0
+  ],
+  "right_elbow": [
+   40.0,
+   10.0
+  ]
+ },
+ "effort": {
+  "left_hip_yaw": 200.0,
+  "right_hip_yaw": 200.0,
+  "torso": 200.0,
+  "left_hip_roll": 200.0,
+  "right_hip_roll": 200.0,
+  "left_shoulder_pitch": 40.0,
+  "right_shoulder_pitch": 40.0,
+  "left_hip_pitch": 200.0,
+  "right_hip_pitch": 200.0,
+  "left_shoulder_roll": 40.0,
+  "right_shoulder_roll": 40.0,
+  "left_knee": 300.0,
+  "right_knee": 300.0,
+  "left_shoulder_yaw": 18.0,
+  "right_shoulder_yaw": 18.0,
+  "left_ankle": 40.0,
+  "right_ankle": 40.0,
+  "left_elbow": 18.0,
+  "right_elbow": 18.0
+ },
+ "speed": {
+  "left_hip_yaw": 23.0,
+  "right_hip_yaw": 23.0,
+  "torso": 23.0,
+  "left_hip_roll": 23.0,
+  "right_hip_roll": 23.0,
+  "left_shoulder_pitch": 9.0,
+  "right_shoulder_pitch": 9.0,
+  "left_hip_pitch": 23.0,
+  "right_hip_pitch": 23.0,
+  "left_shoulder_roll": 9.0,
+  "right_shoulder_roll": 9.0,
+  "left_knee": 14.0,
+  "right_knee": 14.0,
+  "left_shoulder_yaw": 20.0,
+  "right_shoulder_yaw": 20.0,
+  "left_ankle": 9.0,
+  "right_ankle": 9.0,
+  "left_elbow": 20.0,
+  "right_elbow": 20.0
+ },
+ "ranges": {
+  ".*_hip_yaw": [
+   -0.43,
+   0.43
+  ],
+  ".*_hip_roll": [
+   -0.43,
+   0.43
+  ],
+  ".*_hip_pitch": [
+   -3.14,
+   2.53
+  ],
+  ".*_knee": [
+   -0.26,
+   2.05
+  ],
+  ".*_ankle": [
+   -0.87,
+   0.52
+  ],
+  "torso": [
+   -2.35,
+   2.35
+  ],
+  ".*_shoulder_pitch": [
+   -2.87,
+   2.87
+  ],
+  "left_shoulder_roll": [
+   -0.34,
+   3.11
+  ],
+  "right_shoulder_roll": [
+   -3.11,
+   0.34
+  ],
+  "left_shoulder_yaw": [
+   -1.3,
+   4.45
+  ],
+  "right_shoulder_yaw": [
+   -4.45,
+   1.3
+  ],
+  ".*_elbow": [
+   -1.25,
+   2.61
+  ]
+ },
+ "mirror_perm": [
+  1,
+  0,
+  2,
+  4,
+  3,
+  6,
+  5,
+  8,
+  7,
+  10,
+  9,
+  12,
+  11,
+  14,
+  13,
+  16,
+  15,
+  18,
+  17
+ ],
+ "mirror_sign": [
+  -1,
+  -1,
+  -1,
+  -1,
+  -1,
+  1,
+  1,
+  1,
+  1,
+  -1,
+  -1,
+  1,
+  1,
+  -1,
+  -1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "links": {
+  "root": "pelvis",
+  "torso": "torso_link",
+  "feet": [
+   "left_ankle_link",
+   "right_ankle_link"
+  ],
+  "knees": [
+   "left_knee_link",
+   "right_knee_link"
+  ],
+  "limbs": [
+   "ankle_link",
+   "pelvis",
+   "torso_link",
+   "knee_link",
+   "elbow_link"
+  ]
+ },
+ "sim_aliases": {
+  "torso_1": "torso"
+ },
+ "sim_effort_limits": {
+  "ankle": 100.0,
+  "default": 300.0
+ },
+ "leg_joints": [
+  ".*_hip_yaw",
+  ".*_hip_roll",
+  ".*_hip_pitch",
+  ".*_knee",
+  ".*_ankle"
+ ],
+ "judging": {
+  "stand_height_m": 0.7,
+  "stand_height_rigid_lab_m": 0.9,
+  "stand_tilt_rad": 0.2,
+  "fall_height_m": 0.5,
+  "fall_tilt_rad": 0.65,
+  "knee_over_foot_m": 0.2,
+  "nonfoot_clearance_m": 0.12,
+  "down_seconds": 2.0,
+  "leg_extension_m": 0.88,
+  "foot_contact_force_n": 48.0,
+  "foot_slide_force_n": 5.0,
+  "pull_force_start_n": 115.0,
+  "speed_ceiling_mps": 0.3
+ },
+ "assets": {
+  "newton_usd": "newton_asset:unitree_h1/usd_structured/h1.usda",
+  "isaaclab_cfg": "isaaclab_assets:H1_CFG",
+  "isaaclab_rough_env_cfg": "isaaclab_tasks.manager_based.locomotion.velocity.config.h1.rough_env_cfg:H1RoughEnvCfg",
+  "isaaclab_rewards_cfg": "isaaclab_tasks.manager_based.locomotion.velocity.config.h1.rough_env_cfg:H1Rewards"
+ },
+ "scan_rows": 11,
+ "scan_cols": 17,
+ "mass_kg": 51.6,
+ "pelvis_height_m": 1.05,
+ "lab_actuator": "dc",
+ "lab_regularizer_scope": "all",
+ "lab_reset_scale": 1.0,
+ "lab_resume_lr": "restart",
+ "lab_entropy_coef": null,
+ "collision_from_geometry": false,
+ "source": "built-in"
+}

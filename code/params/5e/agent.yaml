@@ -1,0 +1,48 @@
+obs_groups:
+  actor:
+  - policy
+  critic:
+  - policy
+algorithm:
+  class_name: __main__._monitored_ppo.<locals>.MonitoredPPO
+  value_loss_coef: 1.0
+  use_clipped_value_loss: true
+  clip_param: 0.2
+  entropy_coef: 0.005
+  num_learning_epochs: 5
+  num_mini_batches: 4
+  learning_rate: 0.0001
+  schedule: adaptive
+  gamma: 0.99
+  lam: 0.95
+  desired_kl: 0.01
+  max_grad_norm: 1.0
+  symmetry_cfg:
+    use_data_augmentation: true
+    use_mirror_loss: true
+    data_augmentation_func: <function compute_symmetric_states at 0x0000016F7054DEE0>
+    mirror_loss_coeff: 0.1
+actor:
+  class_name: rsl_rl.models.MLPModel
+  hidden_dims:
+  - 512
+  - 256
+  - 128
+  activation: elu
+  distribution_cfg:
+    class_name: rsl_rl.modules.distribution.GaussianDistribution
+    init_std: 0.3
+    std_type: scalar
+critic:
+  class_name: rsl_rl.models.MLPModel
+  hidden_dims:
+  - 512
+  - 256
+  - 128
+  activation: elu
+num_steps_per_env: 64
+save_interval: 25
+empirical_normalization: false
+logger: tensorboard
+experiment_name: mars_escape
+run_name: vec_32env

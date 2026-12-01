@@ -1,0 +1,23 @@
+{
+ "model_sha256": "4939103bde35f5faf4ddc30684fac94eba96b2e0b99e1be7e4c318e67efa53cb",
+ "model_file": "checkpoints/selected_slope5e_final.pt",
+ "loader": "code/scripts/28_record_successes.py:load_policy(checkpoint, device, action_std=0.0) -> rsl_rl.models.MLPModel, actor_state_dict, strict",
+ "obs_dim": 256,
+ "action_dim": 19,
+ "hidden_layers": [
+  512,
+  256,
+  128,
+  19
+ ],
+ "arrays": {
+  "obs": "[12, 256] float32 actor input, layout in configs/policy_interface.json (no normalization)",
+  "action_mean": "[12, 19] float32 deterministic actor output (Gaussian mean), BEFORE post-processing",
+  "q_target_rad": "[12, 19] 0.5*action only; add default_pos (policy joint order) and clamp to the joint limits to get the PD target",
+  "names": "[12] case labels: zeros, stand_level_cmd0, stand_level_cmd0.25, downhill25_cmd0.25 (synthetic), random_0..7 (seed 20261102, uniform ranges in the generator)"
+ },
+ "tolerance": "max |delta| <= 1e-5 (float32 CPU; a CUDA run of the same weights is within ~1e-5)",
+ "note": "synthetic observations, not recorded from the simulator; they check the loader/weights/layout, not task success",
+ "generator": "docs/tools/make_probe.py (this bundle), run: python make_probe.py <bundle dir>",
+ "max_abs_action": 3.284564256668091
+}

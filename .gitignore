@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 학습·평가 출력 (용량 큼, 결과는 eval/RESULTS.md·episodes.json에 정리됨)
+*.log
+output/
+logs/
+runs/
+
+# 시뮬레이션 대용량 자료 (지형·모래 스냅샷·녹화)
+*.usd
+*.usda
+*.usdc
+*.pkl
+*.mp4
+*.npz
+!eval/inference_probe.npz
+
+# 체크포인트는 checkpoints/ 안의 것만 올린다
+*.pt
+!checkpoints/*.pt
+
+# 편집기·OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 저장소 준비용 메모 (올리지 않음)
+_파일 목록.md

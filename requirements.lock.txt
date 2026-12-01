@@ -1,0 +1,22 @@
+# Environment actually used for training (5e, 2026-10-16) and all evaluations/recordings (2026-10-16 ~ 10-19).
+# Interpreter: Isaac Sim 5.x bundled python  C:\IsaacLab\_isaac_sim\kit\python\python.exe  (what `isaaclab.bat -p` runs)
+# OS: Windows 11 Home 10.0.26200/26300, GPU: NVIDIA GeForce RTX 5060 Ti 16 GB, driver 616.92
+# Code: CAPSTONE branch vimf1/slope-descent, training commit 7825365, submission commit 361e8e1 (team main bf6176b merged)
+#       Isaac Lab C:\IsaacLab release/3.0.0-beta2 51b4fb5418 (isaaclab 0.54.4; only its python/Kit are used, no Isaac Lab env)
+# Launchers: C:\IsaacLab\dev\*.ps1 (copied to code/launchers/, absolute paths inside)
+python==3.12.13
+torch==2.10.0+cu128
+numpy==2.5.1
+warp-lang==1.17.0
+newton==1.6.0
+mujoco==3.12.0
+mujoco-warp==3.12.0
+rsl-rl-lib==5.0.1
+tensordict  # version as bundled with rsl-rl-lib 5.0.1 in the Isaac Sim python
+PyYAML==6.0.3
+imageio-ffmpeg==0.6.0   # recording only (bundled ffmpeg)
+usd-core==25.11         # terrain/demo USD only
+trimesh==5.1.0          # not required by 26/27/55
+onnx==1.21.0            # not used (no ONNX/JIT export)
+# Not used: Isaac Lab PhysX env stack, Isaac Lab tasks, Gymnasium.
+# Env vars: PYTHONIOENCODING=utf-8 (recommended; the eval logs were written by PowerShell *> redirection = UTF-16 LE)

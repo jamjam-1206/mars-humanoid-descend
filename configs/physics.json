@@ -1,0 +1,57 @@
+{
+ "id": "ko_jaemin_slope_descent_5e_physics",
+ "applies_to": "training of 5e (run 1016_1016) AND every evaluation/recording in eval/ -- identical physics; only the soil condition (S1/S2) and the evaluation-only hold rule differ",
+ "full_record": "configs/5e_env.yaml = every 26 argument as applied (defaults included), dumped by 27 at training start; configs/5e_agent.yaml, configs/5e_train_cli.yaml likewise",
+ "stack": "Newton 1.6.0 (MuJoCo-Warp rigid + implicit MPM sand), warp-lang 1.17.0, torch 2.10.0+cu128, rsl-rl-lib 5.0.1; Isaac Lab PhysX not used",
+ "gravity_m_s2": -3.721,
+ "control_rate_hz": 50,
+ "control_dt_s": 0.02,
+ "team_judge_flags_$JUDGE": [
+  "--mpm-substeps 1", "--mpm-collider-velocity forward", "--particle-damping 1.0", "--particle-speed-cap 1e5",
+  "--effort-limits urdf", "--velocity-limits urdf", "--motor-saturation-ratio 1.5", "--soil-contact-links all",
+  "--scan-source surface", "--window-center root"
+ ],
+ "rigid": {
+  "solver": "MuJoCo-Warp via Newton, iterations 50, line-search iterations 20",
+  "substeps_per_control_step": "4 rigid substeps of 5 ms per 20 ms control step (26 SIM_SUBSTEPS = 4, fixed); MPM 1 substep of 20 ms (--mpm-substeps 1)",
+  "effort_limits": "urdf (H1 URDF ratings: knee 300, hip 200, ankle 40, shoulder 40, shoulder_yaw/elbow 18 N*m)",
+  "velocity_limits": "urdf (knee 14, hip/torso 23, ankle 9, shoulder 9, shoulder_yaw/elbow 20 rad/s)",
+  "motor_saturation_ratio": 1.5,
+  "pd_gains": "kp/kd per joint in configs/policy_interface.json (hip 150-200/5, knee 200/5, ankle 20/4, arms 40/10)"
+ },
+ "mpm_sand": {
+  "snapshot": "terrain/output/escape_env/gusev_highland_slope25_start_fine.pkl (sha256 9308c34da19d6aceb86b6f39e049e823e7440bc1220bfcbf58152aa7bd194815, 46,176,114 B) = team release bed terrain/release/walk/flat_snap_irregular_s11.pkl (sha256 cb06ab081fc421753a053d5f699c253f3988bec2a357a2a833209c182d26463c) relocated to the gusev site with 60_relocate_snapshot.py",
+  "bed": "particle spacing 12.5 mm, 3 particles/cell (voxel 37.5 mm), 28 layers, thickness 0.25 +- 0.12 m irregular, seed 11, 250,946 particles per env, recycle window 1.40 x 1.40 m centred on the root (--window-center root)",
+  "material": "site auto = gusev_highland calibration (mu x3.2, E x2.55, yield x1.7 on the team base), loose cap top 2 layers (25 mm), MPM iterations 200, substeps 1, collider velocity forward, collider mass zero, particle damping 1.0, particle speed cap 1e5 (= none), sand force not subtracted",
+  "soil_conditions": {
+   "S1": "calibrated sand, no flag (training + main evaluation)",
+   "S15": "--soil-yield-scale 1.5 --soil-young-scale 1.5 --soil-cohesion-pa 500 (midpoint, evaluated only for the discarded 5h)",
+   "S2": "--soil-yield-scale 2 --soil-young-scale 2 --soil-cohesion-pa 1000 (typical soil, evaluation only)",
+   "DR": "none for 5e (--soil-yield-dr unset); 5b was trained with --soil-yield-dr 0.5 2"
+  },
+  "snapshot_state": "--snapshot-mpm-state sanitized; --mpm-reset private (per-env reset restores the env's own particles)"
+ },
+ "terrain": {
+  "usd": "terrain/mars_terrain/mars_real_terrain_env/usd/crop30m/gusev_spirit_rough_columbia_hills_highland_1024px_stride2_crop30m_r930c800_env.usd",
+  "site_xy_m": [-1.7, -6.7],
+  "start_yaw_deg": "38.1 (downhill) +- 15 (--walk-yaw-jitter-deg 15, per reset)",
+  "course_slope_deg": "20.7-28.5 along the course axis (mean 24.7), --terrain-slope-scale 1.0",
+  "env_pitch_m": 32,
+  "off_patch_m": "15.5 from the env centre (pitch/2 - 0.5) -> episode ends as off_patch"
+ },
+ "episode": {
+  "seconds": 150, "steps": 7500, "num_envs_training": 32, "num_envs_eval": 40,
+  "reset": "snapshot standing pose at the site (robot + sand), yaw jitter, course redraw, cruise redraw, dwell redraw",
+  "termination": "fallen (lowest non-foot link within 0.20 m above the lowest foot for 2.0 s, --walk-onfeet feet), divergence/NaN, off_patch, timeout 150 s, held (evaluation only: --waypoint-end-on-hold 10 --waypoint-end-on-hold-drift 0.3)"
+ },
+ "scan": "--scan-source surface, --scan-surface-offset 0.30, dropout 0",
+ "known_differences_vs_team_common_doc": {
+  "contact_links": "all (common doc / ascend: limbs)",
+  "sand_window_centre": "root (ascend: feet)",
+  "particle_speed_cap": "1e5 = none (common: 1.5 m/s)",
+  "particle_damping": "1.0 (common: 0.98)",
+  "effort_velocity_limits": "urdf/urdf (ascend: sim torque, no velocity limit)",
+  "mpm_substeps": "1 (ascend: 2)",
+  "reason": "these are the team judge flags ($JUDGE in terrain/team_setup common.ps1) adopted 2026-10-12 for all of our training and evaluation; not changed by this submission"
+ }
+}
