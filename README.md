@@ -112,17 +112,18 @@ Unitree H1 · NVIDIA Isaac Sim / Newton MPM(입자 모래) · PPO(rsl-rl) · 한
 | 구분 | 내용 |
 |---|---|
 | **내가 한 것** | descend 과제 정의(코스·명령·성공 5조건), 웨이포인트·정지·홀드 관련 환경 옵션 추가, 보상 항 설계와 커리큘럼 전 단계 실험, 평가 스크립트(`55_eval_course.py`), 재생·녹화·데모(`56`~`59`), 지형 스냅샷 재배치(`60`), 로봇 규격 표(`robot_contract.py`) |
-| **팀 공통 (팀원 작성)** | MPM 모래 환경·학습 기반 코드(`26_escape_env_vec.py`, `27_train_escape_vec.py`), 공통 물리 설정, 모래 베드, 공통 보행 정책(앵커), 좌우 대칭 표 |
+| **팀 공통 (팀원 작성, 팀 동의를 받아 포함)** | MPM 모래 환경(`26_escape_env_vec.py`), 학습 진입점(`27_train_escape_vec.py`), 정책 로더·녹화(`28_record_successes.py`), 좌우 대칭 표(`h1_symmetry.py`), 공통 보행 정책(`checkpoints/anchor_walk_sandft2_b1.pt`), 공통 물리 설정, 모래 베드 |
 
-팀 전체 저장소: <!-- TODO: 공개 여부 확인 후 링크 --> `CAPSTONE` (5인 팀)
+`26`·`28`은 팀원이 만든 기반 위에 내가 웨이포인트·중간 정지·목표 홀드 옵션과 버그 수정(walk 보상이 0번 env의 명령만 쓰던 문제)을 더한 버전이다. 팀 전체 저장소(`CAPSTONE`, 5인)는 비공개다.
 
 ## 8. 저장소 구조
 
 ```
-checkpoints/   slope5e_final.pt (최종), slope5b_start.pt (출발점)
+checkpoints/   slope5e_final.pt (최종), slope5b_start.pt (출발점), anchor_walk_sandft2_b1.pt (팀 공통 보행 정책)
 configs/       관측·행동 규격(policy_interface.json), 물리 설정, H1 규격 표
 code/
   scripts/     55 평가, 56~59 재생·녹화·데모, 60 스냅샷 재배치, robot_contract.py
+               26 환경, 27 학습, 28 정책 로더, h1_symmetry.py (팀 공통 코드)
   launchers/   실제로 쓴 PowerShell 실행 스크립트 (절대 경로 포함, 기록용)
   params/      학습 파라미터 (5b, 5e)
 eval/          RESULTS.md (전체 결과표), episodes.json (200 에피소드별 기록)
@@ -132,7 +133,9 @@ media/         데모 GIF
 
 ## 9. 실행
 
-환경: Windows, Isaac Lab `release/3.0.0-beta2` (Isaac Sim 내장 Python 3.12), torch 2.10.0+cu128, warp 1.17.0, newton 1.6.0, rsl-rl-lib 5.0.1. 팀 공통 환경 코드(`26`, `27`)와 지형 데이터가 필요하다.
+환경: Windows, Isaac Lab `release/3.0.0-beta2` (Isaac Sim 내장 Python 3.12), torch 2.10.0+cu128, warp 1.17.0, newton 1.6.0, rsl-rl-lib 5.0.1.
+
+이 저장소에는 정책·환경·학습·평가 코드가 모두 들어 있지만, 실제로 돌리려면 비공개 팀 저장소의 MPM 물리 모듈(`07_h1_mars_newton.py`), H1 로봇 자산, 화성 지형 USD(바위 모델 포함)와 모래 스냅샷(46 MB)이 더 필요하다. 실행 스크립트(`code/launchers/`)는 `C:\CAPSTONE`·`C:\IsaacLab` 절대 경로를 쓰는 기록용 원본이다.
 
 ```powershell
 # 평가: 모양별 10 에피소드 × 4 = 40, 토양 S1, 홀드 10 s 규칙
